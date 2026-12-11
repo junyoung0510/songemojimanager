@@ -1,9 +1,9 @@
-"""송이모지로 관리진 혜택 모음집 - Streamlit 앱
+"""송이모지 관리진 혜택 모음집 - Streamlit 앱
 실행: streamlit run app.py
 ※ app.py / requirements.txt 두 파일만 올리면 돼요. (배너 이미지는 이 파일 맨 아래에 들어 있어요)
 """
 # ▼▼▼ 여기만 수정하세요 ▼▼▼
-TITLE = "송이모지로"
+TITLE = "송이모지"
 SUBTITLE = "관리진 혜택 모음집"
 
 # 서버 정보: url = 실제 초대 링크
