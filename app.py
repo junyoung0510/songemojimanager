@@ -6,7 +6,7 @@ import base64
 from pathlib import Path
 
 # ▼▼▼ 여기만 수정하세요 ▼▼▼
-TITLE = "송이모지로"
+TITLE = "송이모지"
 SUBTITLE = "관리진 혜택 모음집"
 BG_FILE = "song-emoji.gif"  # 맨 위 배너 이미지
 
