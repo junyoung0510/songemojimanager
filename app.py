@@ -6,20 +6,14 @@
 TITLE = "송이모지로"
 SUBTITLE = "관리진 혜택 모음집"
 
-# 서버 정보: url = 실제 초대 링크 / details = '상세보기'를 눌렀을 때 나오는 내용
+# 서버 정보: url = 실제 초대 링크
 SERVERS = [
-    {"name": "관리진 혜택 서버 1", "url": "https://discord.gg/a8MBn6Raw", "desc": "첫 번째 혜택 서버", "emoji": "🍓", "color": "#FFD6E0",
-     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 2", "url": "https://discord.gg/PvRGj58t9", "desc": "두 번째 혜택 서버", "emoji": "🍋", "color": "#FFF1B8",
-     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 3", "url": "https://discord.gg/Gww4BbKxn", "desc": "세 번째 혜택 서버", "emoji": "🫧", "color": "#CDEFF9",
-     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 4", "url": "https://discord.gg/9wFgGWek6", "desc": "네 번째 혜택 서버", "emoji": "🍇", "color": "#E3D9FF",
-     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 5", "url": "https://discord.gg/qNRP3Q8bd", "desc": "다섯 번째 혜택 서버", "emoji": "🍑", "color": "#FFE0CC",
-     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 6", "url": "https://discord.gg/jCKxgpGhy", "desc": "여섯 번째 혜택 서버", "emoji": "🌿", "color": "#D8F3DC",
-     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
+    {"name": "관리진 혜택 서버 1", "url": "https://discord.gg/a8MBn6Raw", "desc": "첫 번째 혜택 서버", "emoji": "🍓", "color": "#FFD6E0"},
+    {"name": "관리진 혜택 서버 2", "url": "https://discord.gg/PvRGj58t9", "desc": "두 번째 혜택 서버", "emoji": "🍋", "color": "#FFF1B8"},
+    {"name": "관리진 혜택 서버 3", "url": "https://discord.gg/Gww4BbKxn", "desc": "세 번째 혜택 서버", "emoji": "🫧", "color": "#CDEFF9"},
+    {"name": "관리진 혜택 서버 4", "url": "https://discord.gg/9wFgGWek6", "desc": "네 번째 혜택 서버", "emoji": "🍇", "color": "#E3D9FF"},
+    {"name": "관리진 혜택 서버 5", "url": "https://discord.gg/qNRP3Q8bd", "desc": "다섯 번째 혜택 서버", "emoji": "🍑", "color": "#FFE0CC"},
+    {"name": "관리진 혜택 서버 6", "url": "https://discord.gg/jCKxgpGhy", "desc": "여섯 번째 혜택 서버", "emoji": "🌿", "color": "#D8F3DC"},
 ]
 
 BENEFIT_MESSAGE = [
@@ -67,21 +61,18 @@ CSS = """
 .alt {background:#FFF4F8;}
 .ttl {font-size:clamp(26px,5vw,34px); color:#5B3A4A; margin-bottom:6px;}
 .lead {color:#8D6677; margin-bottom:28px;}
-.grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; align-items:start;}
+.grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; align-items:stretch;}
 .card {background:var(--c); border:3px solid #B0125A; border-radius:26px; padding:22px 16px 18px; box-shadow:6px 6px 0 #B0125A;}
 .card .em {font-size:46px; display:block;}
 .card .nm {font-size:22px; margin:6px 0 2px; display:block;}
 .card .ds {font-size:15px; opacity:.75; display:block;}
-.go {display:inline-block; margin:14px 0 10px; padding:8px 26px; background:#FFFFFF; border:3px solid #B0125A; border-radius:999px; font-size:18px; color:#B0125A !important;}
+.go {display:inline-block; margin:14px 0 4px; padding:8px 26px; background:#FFFFFF; border:3px solid #B0125A; border-radius:999px; font-size:18px; color:#B0125A !important;}
 .go:hover {background:#B0125A; color:#FFFFFF !important;}
 details {text-align:left;}
 summary {cursor:pointer; list-style:none; text-align:center; font-size:16px; color:#5B3A4A; padding:6px;}
 summary::-webkit-details-marker {display:none;}
 summary .ar {display:inline-block; margin-left:6px; transition:transform .2s;}
 details[open] > summary .ar {transform:rotate(180deg);}
-.card ul {margin-top:8px; background:rgba(255,255,255,.7); border-radius:16px; padding:12px 14px; font-size:15px;}
-.card li {padding:4px 0 4px 20px; position:relative;}
-.card li::before {content:"♡"; position:absolute; left:0; color:#E0457F;}
 .msg {max-width:700px; margin:0 auto; background:#FFFFFF; border:3px solid #B0125A; border-radius:28px; box-shadow:6px 6px 0 #B0125A; padding:28px 22px;}
 .msg p {margin:0; font-size:clamp(17px,3.6vw,21px); line-height:1.7;}
 .msg p + p {margin-top:12px;}
@@ -115,8 +106,7 @@ def build_body() -> str:
         f'<div class="card" style="--c:{s["color"]}"><span class="em">{s["emoji"]}</span>'
         f'<span class="nm">{s["name"]}</span><span class="ds">{s["desc"]}</span>'
         f'<a class="go" href="{s["url"]}" target="_blank" rel="noopener noreferrer">입장하기</a>'
-        f'<details><summary>상세보기<span class="ar">▾</span></summary>'
-        f'<ul>{"".join(f"<li>{d}</li>" for d in s["details"])}</ul></details></div>'
+        '</div>'
         for s in SERVERS
     )
     servers = ('<section class="sec" id="servers"><div class="in"><div class="ttl" role="heading" aria-level="2">서버 입장하기 🚪</div>'
