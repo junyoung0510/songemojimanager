@@ -3,25 +3,28 @@
 ※ app.py / requirements.txt 두 파일만 올리면 돼요. (배너 이미지는 이 파일 맨 아래에 들어 있어요)
 """
 # ▼▼▼ 여기만 수정하세요 ▼▼▼
-TITLE = "송이모지"
+TITLE = "송이모지로"
 SUBTITLE = "관리진 혜택 모음집"
 
 # 서버 정보: url = 실제 초대 링크 / details = '상세보기'를 눌렀을 때 나오는 내용
 SERVERS = [
-    {"name": "관리진 혜택 서버 1", "url": "https://discord.gg/초대코드1", "desc": "첫 번째 혜택 서버", "emoji": "🍓", "color": "#FFD6E0",
+    {"name": "관리진 혜택 서버 1", "url": "https://discord.gg/a8MBn6Raw", "desc": "첫 번째 혜택 서버", "emoji": "🍓", "color": "#FFD6E0",
      "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 2", "url": "https://discord.gg/초대코드2", "desc": "두 번째 혜택 서버", "emoji": "🍋", "color": "#FFF1B8",
+    {"name": "관리진 혜택 서버 2", "url": "https://discord.gg/PvRGj58t9", "desc": "두 번째 혜택 서버", "emoji": "🍋", "color": "#FFF1B8",
      "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 3", "url": "https://discord.gg/초대코드3", "desc": "세 번째 혜택 서버", "emoji": "🫧", "color": "#CDEFF9",
+    {"name": "관리진 혜택 서버 3", "url": "https://discord.gg/Gww4BbKxn", "desc": "세 번째 혜택 서버", "emoji": "🫧", "color": "#CDEFF9",
      "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
-    {"name": "관리진 혜택 서버 4", "url": "https://discord.gg/초대코드4", "desc": "네 번째 혜택 서버", "emoji": "🍇", "color": "#E3D9FF",
+    {"name": "관리진 혜택 서버 4", "url": "https://discord.gg/9wFgGWek6", "desc": "네 번째 혜택 서버", "emoji": "🍇", "color": "#E3D9FF",
+     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
+    {"name": "관리진 혜택 서버 5", "url": "https://discord.gg/qNRP3Q8bd", "desc": "다섯 번째 혜택 서버", "emoji": "🍑", "color": "#FFE0CC",
+     "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
+    {"name": "관리진 혜택 서버 6", "url": "https://discord.gg/jCKxgpGhy", "desc": "여섯 번째 혜택 서버", "emoji": "🌿", "color": "#D8F3DC",
      "details": ["서버 소개를 여기에 적어주세요", "제공되는 혜택을 적어주세요", "입장 조건을 적어주세요"]},
 ]
 
-BENEFITS = [
-    ("🎀", "전용 역할", "관리진만 받을 수 있는 특별 역할을 드려요."),
-    ("💌", "전용 채널", "관리진끼리 소통하는 비밀 채널을 이용해요."),
-    ("🎁", "이벤트 우선 안내", "새 소식과 이벤트를 가장 먼저 만나요."),
+BENEFIT_MESSAGE = [
+    "송이모지 관리진 여러분들께서만 들어오실 수 있습니다!",
+    "총 6개의 이모지 데코 서버 입니다!! 많은 관심 부탁드리고 앞으로도 잘 부탁드립니다!!",
 ]
 
 STEPS = [
@@ -42,24 +45,24 @@ FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Jua&display
 
 CSS = """
 .stApp, body {background:#FFFFFF;}
-#MainMenu, footer, header, [data-testid="stHeader"] {display:none !important;}
+#MainMenu, footer, header, [data-testid="stHeader"], [data-testid="stDecoration"], [data-testid="stToolbar"] {display:none !important;}
 .block-container {max-width:100% !important; padding:0 !important;}
 .hub {font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:#5B3A4A; font-size:16px; text-align:center;}
 .hub a {text-decoration:none !important;}
 .hub ul, .hub ol {margin:0; padding:0; list-style:none;}
 .sr {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
 .in {max-width:1000px; margin:0 auto; padding:0 20px;}
-.nav {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; max-width:1000px; margin:0 auto; padding:14px 20px;}
-.brand {font-size:24px; color:#E0457F;}
-.links a {margin-left:18px; color:#5B3A4A !important; font-size:17px;}
-.links a:hover {color:#E0457F !important;}
-.banner {height:min(56.25vw,700px); background-color:#F4A9C6; background-image:var(--bg); background-size:cover; background-position:center;}
+.banner {position:relative; height:min(56.25vw,700px); min-height:260px; background-color:#F4A9C6; background-image:var(--bg); background-size:cover; background-position:center top;}
+.nav {position:absolute; top:0; left:0; right:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; max-width:1100px; margin:0 auto; padding:16px 20px;}
+.brand {display:inline-block; padding:6px 18px; background:#FFFFFF; border:3px solid #B0125A; border-radius:999px; box-shadow:3px 3px 0 #B0125A; font-size:22px; color:#E0457F;}
+.links {display:flex; flex-wrap:wrap; gap:10px;}
+.links a {display:inline-block; padding:7px 20px; background:#FFFFFF; color:#B0125A !important; border:3px solid #B0125A; border-radius:999px; box-shadow:3px 3px 0 #B0125A; font-size:17px; transition:transform .15s, box-shadow .15s, background .15s;}
+.links a:hover {background:#FF6FA5; color:#FFFFFF !important; transform:translate(-2px,-2px); box-shadow:5px 5px 0 #B0125A;}
+.links a:active {transform:translate(3px,3px); box-shadow:0 0 0 #B0125A;}
 .intro {padding:44px 0 34px;}
 .intro .big {font-size:clamp(28px,6vw,44px); color:#E0457F;}
-.intro p {margin:10px 0 22px; color:#8D6677; font-size:18px;}
-.btn {display:inline-block; padding:12px 32px; background:#FF6FA5; color:#FFFFFF !important; border:3px solid #B0125A; border-radius:999px; font-size:20px; box-shadow:4px 4px 0 #B0125A; transition:transform .15s, box-shadow .15s;}
-.btn:hover {transform:translate(-2px,-2px); box-shadow:6px 6px 0 #B0125A;}
-.btn:focus-visible, .go:focus-visible, summary:focus-visible, .links a:focus-visible {outline:3px dashed #E0457F; outline-offset:3px;}
+.intro p {margin:10px 0 0; color:#8D6677; font-size:18px;}
+.go:focus-visible, summary:focus-visible, .links a:focus-visible {outline:3px dashed #E0457F; outline-offset:3px;}
 .sec {padding:46px 0;}
 .alt {background:#FFF4F8;}
 .ttl {font-size:clamp(26px,5vw,34px); color:#5B3A4A; margin-bottom:6px;}
@@ -79,10 +82,10 @@ details[open] > summary .ar {transform:rotate(180deg);}
 .card ul {margin-top:8px; background:rgba(255,255,255,.7); border-radius:16px; padding:12px 14px; font-size:15px;}
 .card li {padding:4px 0 4px 20px; position:relative;}
 .card li::before {content:"♡"; position:absolute; left:0; color:#E0457F;}
-.ben {background:#FFFFFF; border:3px solid #FFC2D9; border-radius:24px; padding:22px 16px;}
-.ben .em {font-size:40px; display:block;}
-.ben b {display:block; font-weight:400; font-size:20px; margin:6px 0 4px; color:#E0457F;}
-.ben span.d {color:#8D6677; font-size:15px;}
+.msg {max-width:700px; margin:0 auto; background:#FFFFFF; border:3px solid #B0125A; border-radius:28px; box-shadow:6px 6px 0 #B0125A; padding:28px 22px;}
+.msg p {margin:0; font-size:clamp(17px,3.6vw,21px); line-height:1.7;}
+.msg p + p {margin-top:12px;}
+.msg .em {font-size:40px; display:block; margin-bottom:8px;}
 .steps {counter-reset:s; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px;}
 .steps li {counter-increment:s; background:#FFF4F8; border-radius:22px; padding:20px 14px;}
 .steps li::before {content:counter(s); display:flex; align-items:center; justify-content:center; width:38px; height:38px; margin:0 auto 10px; border-radius:50%; background:#FF6FA5; color:#FFFFFF; font-size:20px;}
@@ -93,7 +96,8 @@ details[open] > summary .ar {transform:rotate(180deg);}
 .faq summary {text-align:left; font-size:18px; padding:12px 0;}
 .faq p {margin:0 0 14px; color:#8D6677; font-size:16px;}
 .foot {padding:30px 20px 36px; font-size:15px; color:#B494A3; border-top:3px dotted #FFC2D9;}
-@media (prefers-reduced-motion: reduce) {.btn, summary .ar {transition:none;}}
+@media (max-width:600px) {.brand {display:none;} .nav {justify-content:center;} .links {justify-content:center;} .links a {padding:5px 14px; font-size:15px;}}
+@media (prefers-reduced-motion: reduce) {.links a, summary .ar {transition:none;}}
 """
 
 
@@ -103,12 +107,10 @@ def bg_css() -> str:
 
 
 def build_body() -> str:
-    nav = (f'<nav class="nav"><span class="brand">🌸 {TITLE}</span><span class="links">'
-           '<a href="#servers">서버</a><a href="#benefits">혜택</a><a href="#howto">이용방법</a><a href="#faq">FAQ</a></span></nav>')
-    banner = f'<div class="banner" role="img" aria-label="{TITLE} 배너"></div>'
+    nav = (f'<div class="banner"><nav class="nav"><span class="brand">🌸 {TITLE}</span><span class="links">'
+           '<a href="#servers">서버</a><a href="#benefits">혜택</a><a href="#howto">이용방법</a><a href="#faq">FAQ</a></span></nav></div>')
     intro = (f'<div class="in intro"><div class="big">{SUBTITLE}</div>'
-             '<p>관리진을 위한 특별한 혜택 서버를 한 곳에 모았어요 ✨</p>'
-             '<a class="btn" href="#servers">서버 보러가기</a></div>')
+             '<p>관리진을 위한 특별한 혜택 서버를 한 곳에 모았어요 ✨</p></div>')
     cards = "".join(
         f'<div class="card" style="--c:{s["color"]}"><span class="em">{s["emoji"]}</span>'
         f'<span class="nm">{s["name"]}</span><span class="ds">{s["desc"]}</span>'
@@ -119,9 +121,9 @@ def build_body() -> str:
     )
     servers = ('<section class="sec" id="servers"><div class="in"><div class="ttl" role="heading" aria-level="2">서버 입장하기 🚪</div>'
                f'<p class="lead">입장하기를 누르면 새 창에서 서버가 열려요</p><div class="grid">{cards}</div></div></section>')
-    ben = "".join(f'<div class="ben"><span class="em">{e}</span><b>{t}</b><span class="d">{d}</span></div>' for e, t, d in BENEFITS)
+    msg = "".join(f"<p>{t}</p>" for t in BENEFIT_MESSAGE)
     benefits = ('<section class="sec alt" id="benefits"><div class="in"><div class="ttl" role="heading" aria-level="2">관리진 혜택 🎁</div>'
-                f'<p class="lead">관리진이라면 모두 받을 수 있어요</p><div class="grid">{ben}</div></div></section>')
+                f'<div class="msg"><span class="em">💌</span>{msg}</div></div></section>')
     st_ = "".join(f"<li><b>{t}</b><span>{d}</span></li>" for t, d in STEPS)
     howto = ('<section class="sec" id="howto"><div class="in"><div class="ttl" role="heading" aria-level="2">이용 방법 📖</div>'
              f'<p class="lead">4단계면 끝!</p><ol class="steps">{st_}</ol></div></section>')
@@ -129,7 +131,7 @@ def build_body() -> str:
     faq = ('<section class="sec alt" id="faq"><div class="in"><div class="ttl" role="heading" aria-level="2">자주 묻는 질문 💬</div>'
            f'<p class="lead">궁금한 점을 눌러 확인해보세요</p><div class="faq">{fq}</div></div></section>')
     foot = f'<div class="foot">© {TITLE} 🌷 {SUBTITLE}</div>'
-    return f'<div class="hub"><h1 class="sr">{TITLE} {SUBTITLE}</h1>{nav}{banner}{intro}{servers}{benefits}{howto}{faq}{foot}</div>'
+    return f'<div class="hub"><h1 class="sr">{TITLE} {SUBTITLE}</h1>{nav}{intro}{servers}{benefits}{howto}{faq}{foot}</div>'
 
 
 def main():
