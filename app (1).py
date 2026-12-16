@@ -8,12 +8,12 @@ SUBTITLE = "관리진 혜택 모음집"
 
 # 서버 정보: url = 실제 초대 링크
 SERVERS = [
-    {"name": "관리진 혜택 서버 1", "url": "https://discord.gg/a8MBn6Raw", "desc": "첫 번째 혜택 서버", "emoji": "🍓", "color": "#FFD6E0"},
-    {"name": "관리진 혜택 서버 2", "url": "https://discord.gg/PvRGj58t9", "desc": "두 번째 혜택 서버", "emoji": "🍋", "color": "#FFF1B8"},
-    {"name": "관리진 혜택 서버 3", "url": "https://discord.gg/Gww4BbKxn", "desc": "세 번째 혜택 서버", "emoji": "🫧", "color": "#CDEFF9"},
-    {"name": "관리진 혜택 서버 4", "url": "https://discord.gg/9wFgGWek6", "desc": "네 번째 혜택 서버", "emoji": "🍇", "color": "#E3D9FF"},
-    {"name": "관리진 혜택 서버 5", "url": "https://discord.gg/qNRP3Q8bd", "desc": "다섯 번째 혜택 서버", "emoji": "🍑", "color": "#FFE0CC"},
-    {"name": "관리진 혜택 서버 6", "url": "https://discord.gg/jCKxgpGhy", "desc": "여섯 번째 혜택 서버", "emoji": "🌿", "color": "#D8F3DC"},
+    {"name": "관리진 혜택 서버 1", "url": "https://discord.gg/z3n8DUpC5b", "desc": "첫 번째 혜택 서버", "emoji": "🍓", "color": "#FFD6E0"},
+    {"name": "관리진 혜택 서버 2", "url": "https://discord.gg/MeXHA989YY", "desc": "두 번째 혜택 서버", "emoji": "🍋", "color": "#FFF1B8"},
+    {"name": "관리진 혜택 서버 3", "url": "https://discord.gg/NsR9UGnFpM", "desc": "세 번째 혜택 서버", "emoji": "🫧", "color": "#CDEFF9"},
+    {"name": "관리진 혜택 서버 4", "url": "https://discord.gg/6KnPVqsfUN", "desc": "네 번째 혜택 서버", "emoji": "🍇", "color": "#E3D9FF"},
+    {"name": "관리진 혜택 서버 5", "url": "https://discord.gg/2Kvz9nBAwT", "desc": "다섯 번째 혜택 서버", "emoji": "🍑", "color": "#FFE0CC"},
+    {"name": "관리진 혜택 서버 6", "url": "https://discord.gg/dwpPcHQR2x", "desc": "여섯 번째 혜택 서버", "emoji": "🌿", "color": "#D8F3DC"},
 ]
 
 BENEFIT_MESSAGE = [
@@ -22,10 +22,11 @@ BENEFIT_MESSAGE = [
 ]
 
 FAQ = [
-    ("서버는 모두 들어가야 하나요?", "아니요, 원하는 서버만 골라서 입장하면 돼요."),
-    ("초대 링크가 만료됐어요.", "관리진에게 새 링크를 요청해주세요."),
-    ("혜택은 언제부터 받을 수 있나요?", "서버 입장 후 역할이 확인되면 바로 이용할 수 있어요."),
+    ("서버 꼭 들어가야 하는건가요?", "아니요!, 원하시는 서버만 골라서 입장하셔도 돼요!"),
+    ("서버 초대링크가 만료되었는데 어떻게 하나요?", "송이모지에서 문의함에 티켓을 생성하여 문의 해주세요!"),
+    ("송이모지 관리진 아닌 사람들도 들어갈 수 있나요?", "아니요!, 송이모지에서 관리진으로 일하시는 분들께만 지원하는 서버입니다!"),
 ]
+
 # 숫자가 올라가는 칸: (숫자, 단위, 설명)
 STATS = [
     (6, "개", "이모지 데코 서버"),
@@ -38,7 +39,10 @@ FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Jua&display
 CSS = """
 .stApp, body {background:#FFFFFF;}
 #MainMenu, footer, header, [data-testid="stHeader"], [data-testid="stDecoration"], [data-testid="stToolbar"] {display:none !important;}
-.block-container {max-width:100% !important; padding:0 !important;}
+.block-container, [data-testid="stMainBlockContainer"] {max-width:100% !important; width:100% !important; padding:0 !important;}
+html, body, .stApp, [data-testid="stMain"], [data-testid="stAppViewContainer"], section.main {scrollbar-width:none; -ms-overflow-style:none;}
+html::-webkit-scrollbar, body::-webkit-scrollbar, .stApp::-webkit-scrollbar, [data-testid="stMain"]::-webkit-scrollbar, [data-testid="stAppViewContainer"]::-webkit-scrollbar, section.main::-webkit-scrollbar {display:none; width:0; height:0;}
+.banner {width:100%;}
 .hub {overflow-x:clip; font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:#5B3A4A; font-size:16px; text-align:center;}
 .hub a {text-decoration:none !important;}
 .hub ul, .hub ol {margin:0; padding:0; list-style:none;}
