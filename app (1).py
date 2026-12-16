@@ -21,13 +21,6 @@ BENEFIT_MESSAGE = [
     "총 6개의 이모지 데코 서버 입니다!! 많은 관심 부탁드리고 앞으로도 잘 부탁드립니다!!",
 ]
 
-STEPS = [
-    ("서버 고르기", "아래에서 가고 싶은 서버를 골라요."),
-    ("입장하기", "버튼을 누르면 서버 초대 화면이 열려요."),
-    ("규칙 확인", "서버 규칙 채널을 읽고 동의해요."),
-    ("혜택 받기", "관리진 역할로 혜택을 바로 이용해요."),
-]
-
 FAQ = [
     ("서버는 모두 들어가야 하나요?", "아니요, 원하는 서버만 골라서 입장하면 돼요."),
     ("초대 링크가 만료됐어요.", "관리진에게 새 링크를 요청해주세요."),
@@ -36,7 +29,6 @@ FAQ = [
 # 숫자가 올라가는 칸: (숫자, 단위, 설명)
 STATS = [
     (6, "개", "이모지 데코 서버"),
-    (4, "단계", "간단한 이용 방법"),
     (100, "%", "관리진 전용"),
 ]
 # ▲▲▲ 여기까지 ▲▲▲
@@ -79,11 +71,6 @@ details[open] > summary .ar {transform:rotate(180deg);}
 .msg p {margin:0; font-size:clamp(17px,3.6vw,21px); line-height:1.7;}
 .msg p + p {margin-top:12px;}
 .msg .em {font-size:40px; display:block; margin-bottom:8px;}
-.steps {counter-reset:s; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px;}
-.steps li {text-align:left; counter-increment:s; background:#FFF4F8; border-radius:22px; padding:20px 14px;}
-.steps li::before {content:counter(s,decimal-leading-zero); display:block; margin:0 0 6px; color:#FF6FA5; font-size:36px; line-height:1;}
-.steps b {display:block; font-weight:400; font-size:19px;}
-.steps span {font-size:15px; color:#8D6677;}
 .faq {max-width:700px; margin:0 auto;}
 .faq details {background:#FFFFFF; border:3px solid #FFC2D9; border-radius:20px; margin-bottom:12px; padding:4px 18px;}
 .faq summary {text-align:left; font-size:18px; padding:12px 0;}
@@ -114,9 +101,10 @@ html, [data-testid="stMain"], [data-testid="stAppViewContainer"], section.main {
 .dots a:hover {background:#FFC2D9;}
 .dots a.on {background:#FF6FA5; transform:scale(1.4);}
 @media (max-width:600px) {.nav2 {justify-content:center; border-radius:26px; padding:8px 12px;} .brand {font-size:19px; width:100%; text-align:center;} .links {justify-content:center;} .links a {padding:5px 10px; font-size:15px;}}
-.eye {display:inline-block; margin-bottom:10px; padding:3px 14px; background:#FFFFFF; border:2px solid #FFC2D9; border-radius:999px; color:#E0457F; font-size:13px; letter-spacing:3px;}
+.eye {display:inline-block; margin-bottom:12px; padding:7px 22px 6px; color:#B0245F; font-size:14px; letter-spacing:3px; border:3px solid #FF9CC4; border-radius:12px; text-shadow:0 1px 0 #FFFFFF;
+  background:radial-gradient(rgba(255,120,175,.28) 1px, transparent 1.5px) 0 0/4px 4px, linear-gradient(180deg,#FFF0F6,#FFD3E5);
+  box-shadow:inset 0 0 0 2px #FFFFFF, inset 0 0 10px rgba(255,255,255,.8), 0 0 0 2px #FFE3EE, 0 3px 0 #FF9CC4;}
 .join {background:linear-gradient(135deg,#FF9DC1,#FF6FA5);}
-.join .eye {background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,.75);}
 .join .ttl, .join .lead {color:#FFFFFF;}
 .cta2 {display:inline-block; margin-top:6px; padding:12px 34px; background:#FFFFFF; color:#B0125A !important; border:3px solid #B0125A; border-radius:999px; box-shadow:4px 4px 0 #B0125A; font-size:20px; transition:transform .15s, box-shadow .15s;}
 .cta2:hover {transform:translate(-2px,-2px); box-shadow:6px 6px 0 #B0125A;}
@@ -326,7 +314,7 @@ def head(eye, title, lead=""):
 
 def build_body() -> str:
     nav = (f'<div class="navwrap"><nav class="nav2"><span class="brand">{TITLE}</span><span class="links">'
-           '<a href="#servers">서버</a><a href="#benefits">혜택</a><a href="#howto">이용 방법</a><a href="#faq">FAQ</a>'
+           '<a href="#servers">서버</a><a href="#benefits">혜택</a><a href="#faq">FAQ</a>'
            '</span></nav></div>'
            '<div class="banner" id="top" data-sec="top"><div class="pic"></div><div class="cue" aria-hidden="true">SCROLL<span>↓</span></div></div>')
     intro = (f'<div class="intro"><span class="eye">SONG EMOJI</span><div class="big">{SUBTITLE}</div>'
@@ -339,7 +327,7 @@ def build_body() -> str:
     about = ('<section class="sec" id="about" data-sec="about"><div class="in">' + intro + stats + '</div></section>')
     dots = '<div class="dots">'
     for sid, label in [("top", "홈"), ("about", "소개"), ("servers", "서버"), ("benefits", "혜택"),
-                       ("howto", "이용 방법"), ("faq", "FAQ"), ("join", "참여")]:
+                       ("faq", "FAQ"), ("join", "참여")]:
         on = ' class="on"' if sid == "top" else ""
         dots += f'<a href="#{sid}" data-to="{sid}" title="{label}" aria-label="{label}"{on}></a>'
     dots += '</div>'
@@ -350,16 +338,13 @@ def build_body() -> str:
         for s in SERVERS
     )
     servers = ('<section class="sec" id="servers" data-sec="servers"><div class="in">'
-               + head("SERVERS", "서버 입장하기 🚪", "입장하기를 누르면 새 창에서 서버가 열려요")
+               + head("SERVERS", "서버 입장하기", "입장하기를 누르면 새 창에서 서버가 열려요")
                + f'<div class="grid">{cards}</div></div></section>')
     msg = "".join(f"<p>{t}</p>" for t in BENEFIT_MESSAGE)
-    benefits = ('<section class="sec alt" id="benefits" data-sec="benefits"><div class="in">' + head("BENEFIT", "관리진 혜택 🎁")
+    benefits = ('<section class="sec alt" id="benefits" data-sec="benefits"><div class="in">' + head("BENEFIT", "관리진 혜택")
                 + f'<div class="msg rv"><span class="em">💌</span>{msg}</div></div></section>')
-    st_ = "".join(f'<li class="rv"><b>{t}</b><span>{d}</span></li>' for t, d in STEPS)
-    howto = ('<section class="sec" id="howto" data-sec="howto"><div class="in">' + head("HOW TO", "이용 방법 📖", "4단계면 끝!")
-             + f'<ol class="steps">{st_}</ol></div></section>')
     fq = "".join(f'<details class="rv"><summary>{q}<span class="ar">+</span></summary><p>{a}</p></details>' for q, a in FAQ)
-    faq = ('<section class="sec alt" id="faq" data-sec="faq"><div class="in">' + head("FAQ", "자주 묻는 질문 💬", "궁금한 점을 눌러 확인해보세요")
+    faq = ('<section class="sec alt" id="faq" data-sec="faq"><div class="in">' + head("FAQ", "자주 묻는 질문", "궁금한 점을 눌러 확인해보세요")
            + f'<div class="faq">{fq}</div></div></section>')
     join = ('<section class="sec join" id="join" data-sec="join"><div class="in"><span class="eye rv">JOIN US</span>'
             '<div class="ttl rv" role="heading" aria-level="2">함께 둘러볼 준비가 되셨나요?</div>'
@@ -368,11 +353,11 @@ def build_body() -> str:
     links = "".join(f'<a href="{s["url"]}" target="_blank" rel="noopener noreferrer">{s["name"]}</a>' for s in SERVERS)
     foot = ('<div class="foot2"><div class="in"><div class="fgrid">'
             f'<div><div class="brand2">🌸 {TITLE}</div><p>{SUBTITLE}</p></div>'
-            '<div><b>바로가기</b><a href="#servers">서버</a><a href="#benefits">혜택</a><a href="#howto">이용방법</a><a href="#faq">FAQ</a></div>'
+            '<div><b>바로가기</b><a href="#servers">서버</a><a href="#benefits">혜택</a><a href="#faq">FAQ</a></div>'
             f'<div><b>서버 입장</b>{links}</div></div>'
             f'<div class="copy">© {TITLE}. All rights reserved.</div></div></div>')
     return (f'<div class="hub"><h1 class="sr">{TITLE} {SUBTITLE}</h1>'
-            f'{dots}{nav}{about}{servers}{benefits}{howto}{faq}{join}{foot}</div>')
+            f'{dots}{nav}{about}{servers}{benefits}{faq}{join}{foot}</div>')
 
 
 def main():
